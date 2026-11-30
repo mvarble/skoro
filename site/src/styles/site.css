@@ -30,8 +30,3 @@
         gap: var(--space-4);
     }
 }
-
-.crate .crate-deps code {
-    font-weight: 400;
-    color: var(--fg-3);
-}
