@@ -221,7 +221,24 @@ A spec is a graph figure's spec (above), with labelled `regions` drawn behind it
 ```ts
 import { defineWalkthrough } from '$lib/walk/spec';
 
-export const building = defineWalkthrough({ title: 'A scope builds a graph', width: 420, height: 220, nodeKinds: { constant: { name: 'Constant', hue: 'gray', shape: 'square' }, mapped: { name: 'Mapped value', hue: 'blue' }, folded: { name: 'Folded value', hue: 'blue', fill: 'shaded' }, }, nodes: [/* … */], edges: [{ from: 'half', to: 'y', id: 'hy' }], // `id` defaults to `half->y` regions: [{ id: 'scope', x: 20, y: 20, width: 380, height: 180, label: 'scope' }], steps: [ { note: 'The writer opens a scope.', code: 'writer.build', show: ['scope'] }, { note: 'Its inputs are constants, so it folds.', code: 'let y', kind: { y: 'folded' } }, { note: 'The pass.', code: { from: 'fn forward', to: '}' }, flow: ['hy'] }, ], });
+export const building = defineWalkthrough({
+    title: 'A scope builds a graph',
+    width: 420,
+    height: 220,
+    nodeKinds: {
+        constant: { name: 'Constant', hue: 'gray', shape: 'square' },
+        mapped: { name: 'Mapped value', hue: 'blue' },
+        folded: { name: 'Folded value', hue: 'blue', fill: 'shaded' },
+    },
+    nodes: [/* … */],
+    edges: [{ from: 'half', to: 'y', id: 'hy' }], // `id` defaults to `half->y`
+    regions: [{ id: 'scope', x: 20, y: 20, width: 380, height: 180, label: 'scope' }],
+    steps: [
+        { note: 'The writer opens a scope.', code: 'writer.build', show: ['scope'] },
+        { note: 'Its inputs are constants, so it folds.', code: 'let y', kind: { y: 'folded' } },
+        { note: 'The pass.', code: { from: 'fn forward', to: '}' }, flow: ['hy'] },
+    ],
+});
 ```
 
 - **Nodes and regions start hidden**, and a step `show`s them (`show: 'all'` shows everything).
@@ -249,7 +266,15 @@ Uses that a longer chain of earlier uses already implies are hidden until the ch
 ```ts
 import { defineReadingOrder } from '$lib/reading/spec';
 
-export const order = defineReadingOrder({ title: 'The order in which to read skoro-core', caption: 'Optional: shown under the figure.', modules: [{ id: 'address' }, { id: 'key' }, { id: 'testing', apart: true }], uses: [ { from: 'key', to: 'address', items: ['Address', 'Segment'] }, { from: 'testing', to: 'key', items: ['Key'] }, ], });
+export const order = defineReadingOrder({
+    title: 'The order in which to read skoro-core',
+    caption: 'Optional: shown under the figure.',
+    modules: [{ id: 'address' }, { id: 'key' }, { id: 'testing', apart: true }],
+    uses: [
+        { from: 'key', to: 'address', items: ['Address', 'Segment'] },
+        { from: 'testing', to: 'key', items: ['Key'] },
+    ],
+});
 ```
 
 - **The order is the spec's.**
