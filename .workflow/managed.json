@@ -1,6 +1,6 @@
 {
     "package": "@mvarble/mesearch-workflow",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "files": {
         ".agents/reference/mesearch/authoring.md": "d3351f13d261ad6a334b60908514328174ec705dd64665243bba42f4419aa2ba",
         ".agents/reference/mesearch/markup.md": "9db9e3a820abb7744ed7b39a391ba2e7bf6b92499def091b20be095ddeb0526e",
