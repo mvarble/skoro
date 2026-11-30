@@ -2,11 +2,11 @@
 
 What `/wf-plan` asks of skoro besides what the skill says.
 
-**What it is distilled from.** A feature's plan is its approved implementation companion's prose,
-distilled into a checklist: everything in it is already decided, so it should need few revisions.
-Read the entry's `implementation.md`. If writing the plan shows a hole in the design, stop and
-suggest `/wf-reopen implementation <reason>` rather than deciding it here. A chore has no
-implementation companion; its plan is distilled from what the user asked and from the code.
+**What it is distilled from.**
+A feature's plan is its approved implementation companion's prose, distilled into a checklist: everything in it is already decided, so it should need few revisions.
+Read the entry's `implementation.md`.
+If writing the plan shows a hole in the design, stop and suggest `/wf-reopen implementation <reason>` rather than deciding it here.
+A chore has no implementation companion; its plan is distilled from what the user asked and from the code.
 
 **The template.**
 
